@@ -1,90 +1,67 @@
-# 📌 Git Workflow – Medical Appointment Project
+# 🏥 Medical Appointment App
 
-## 🔹 Branch struktura
+A medical appointment management system for handling patients, doctors, appointments, and doctor availability in a clinic environment.
 
-- `main` → stabilna verzija (DEMO-ready)
-- `dev` → integraciona grana (aktivni razvoj)
-- `feature/*` → rad po taskovima
-- `fix/*` → bug fix
-- `chore/*` → infra / config / CI
+This repository represents a portfolio version of the project, with separate backend, frontend, and CLI parts.
 
 ---
 
-## 🧭 Pravilo rada
+## ✨ Features
 
-- ✅ Jedan task = jedna grana  
-- ✅ Sve grane se prave iz `dev`  
-- ✅ PR ide u `dev`  
-- ✅ `main` se update-uje samo preko `dev -> main`
+- Manage patients and doctors
+- Create, update, and cancel appointments
+- Track doctor availability through time slots
+- Support appointment status changes
+- Handle scheduling workflows based on doctor availability
+- API integration with the frontend application
 
 ---
 
-## 🛠 Kako da kreneš da radiš task
+## 🧠 My Contribution
 
-### 1️⃣ Update lokalnog repoa
+I was primarily responsible for the backend part of the project, including:
 
-```bash
-git checkout dev
-git pull origin dev
-```
-
-2️⃣ Napravi novu granu za svoj task
-Backend
-```
-git checkout -b feature/be-appointments-crud
-```
-Frontend
-```
-git checkout -b feature/fe-filtering
-```
-CLI / Embedded
-```
-git checkout -b feature/cli-sync-doctors
-```
-3️⃣ Radi normalno
-
-Dodaj izmene:
-```
-git add .
-git commit -m "feat(be): add appointments CRUD"
-
-Push:
-
-git push -u origin feature/be-appointments-crud
-```
-4️⃣ Otvori Pull Request
-
-Na GitHub-u:
-
-- Base branch = dev
-
-- Compare = tvoja feature grana
-
-- Linkuj Trello/Jira task
-
-- Prebaci task u IN REVIEW
-
-5️⃣ Merge
-
-- Minimum 1 approval
-
-Nakon merge-a:
-
-- Task ide u DONE
-
-- Obriši svoju feature granu
-
-🚀 Spajanje u main (radi Team Lead)
-
-- Kad je dev stabilan:
-
-- Otvori PR: dev -> main
-
-- Minimum 2 approvals
-
-Merge
+- Designing and implementing the backend API
+- Building core business logic for appointments, doctors, patients, and availability
+- Implementing scheduling-related backend flows
+- Structuring backend layers and responsibilities
+- Setting up and organizing backend-side project architecture
+- Connecting the API with the frontend application and supporting integration
 
 
-GGWP
+---
 
-➡ To je nova stabilna verzija (demo-ready).
+## 🛠 Tech Stack
+
+- **Backend:** ASP.NET Core Web API
+- **Language:** C#
+- **Frontend:** React + TypeScript
+- **CLI / Embedded:** C++
+- **Version Control:** Git + GitHub
+
+---
+
+## 📂 Project Structure
+
+- **Backend** – API and backend business logic
+- **Frontend** – user interface layer
+- **CLI** – command-line / supporting component
+
+---
+
+## ▶️ How to Run
+
+1. Clone the repository
+2. Open the project in the appropriate development environment
+3. Configure backend settings and database connection
+4. Run the backend project
+5. Run the frontend project
+6. Test API communication and application workflows
+
+---
+
+## 📝 Notes
+
+- This repository is organized into separate backend, frontend, and CLI parts.
+- My main focus was the backend implementation and API integration.
+- The frontend was not developed by me, but I worked on connecting it with the backend API.
