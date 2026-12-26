@@ -18,6 +18,7 @@ namespace MedicalAppointment.Application.IServices
         Task<Doctor?> UpdateAsync(Guid id, UpdateDoctorDTO dto);
         Task<bool> DeleteAsync(Guid id);
         Task<byte[]> GetAllDoctorsCsvAsync();
+        Task<byte[]> GetAvailableSlotsCsvAsync(DateOnly startDate, DateOnly endDate);
 
         Task<List<ReturnAvailabilitySlotDTO>> GetAvailableSlotsByDoctorAndDate(Guid? doctorId, DateTime? date);
 

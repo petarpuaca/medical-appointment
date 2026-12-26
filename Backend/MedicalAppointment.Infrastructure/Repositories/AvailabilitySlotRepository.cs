@@ -42,6 +42,17 @@ namespace MedicalAppointment.Infrastructure.Repositories
             return await query.ToListAsync();
         }
 
+        public Task<List<AvailablilitySlot>> GetUnbookedSlotsAsync(DateTime start, DateTime? endExclusive)
+        {
+            var query = _context.AvailabilitySlots.AsNoTracking()
+                .Where(slot => !slot.IsBooked && slot.StartTime >= start);
+
+            if (endExclusive.HasValue)
+                query = query.Where(slot => slot.StartTime < endExclusive.Value);
+
+            return query.ToListAsync();
+        }
+
         public async Task<List<AvailablilitySlot>> GetSlotsInRangeAsync(
         Guid doctorId,
         DateTime start,

@@ -152,6 +152,17 @@ namespace MedicalAppointment.Application.Services
         }
         
 
+        public async Task<byte[]> GetAvailableSlotsCsvAsync(DateOnly startDate, DateOnly endDate)
+        {
+            var start = startDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
+            DateTime? endExclusive = endDate == DateOnly.MaxValue
+                ? null
+                : endDate.AddDays(1).ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
+
+            var slots = await _availabilitySlotRepository.GetUnbookedSlotsAsync(start, endExclusive);
+            return _csvExporter.ExportAvailableSlots(slots);
+        }
+
         public async Task<Doctor?> GetByIdAsync(Guid id)
         {
             return await _repository.GetByIdAsync(id);

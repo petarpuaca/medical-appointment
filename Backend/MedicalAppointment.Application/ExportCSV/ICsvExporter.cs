@@ -1,6 +1,7 @@
 using MedicalAppointment.Application.DTOs.Appointment;
 using MedicalAppointment.Application.DTOs.Doctor;
 using MedicalAppointment.Application.DTOs.Patient;
+using MedicalAppointment.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,5 +15,6 @@ namespace MedicalAppointment.Application.ExportCSV
         byte[] ExportDoctors(List<ReturnDoctorDTO> dtoList);
         byte[] ExportPatients(IEnumerable<ReturnPatientDTO> patients);
         byte[] ExportAppointments(IEnumerable<ReturnAppointmentDTO> appointments);
+        byte[] ExportAvailableSlots(IEnumerable<AvailablilitySlot> slots);
     }
 }

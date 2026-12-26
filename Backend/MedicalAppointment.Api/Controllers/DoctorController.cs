@@ -6,6 +6,7 @@ using MedicalAppointment.Domain.Entities;
 using MedicalAppointment.Domain.Exceptions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 
 namespace MedicalAppointment.Api.Controllers
 {
@@ -112,6 +113,23 @@ namespace MedicalAppointment.Api.Controllers
             return Ok(result);
         }
     
+
+        [HttpGet("available-slots/export")]
+        public async Task<IActionResult> ExportAvailableSlotsCsv(
+            [FromQuery] string? startDate,
+            [FromQuery] string? endDate)
+        {
+            const string dateFormat = "yyyy-MM-dd";
+            if (!DateOnly.TryParseExact(startDate, dateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var start) ||
+                !DateOnly.TryParseExact(endDate, dateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var end) ||
+                end < start)
+            {
+                return BadRequest("Provide startDate and endDate in YYYY-MM-DD format with endDate on or after startDate.");
+            }
+
+            var csvBytes = await _service.GetAvailableSlotsCsvAsync(start, end);
+            return File(csvBytes, "text/csv; charset=utf-8", "available-slots.csv");
+        }
 
         [HttpPost("bulk")]
         public async Task<IActionResult> BulkInsert([FromBody] List<CreateDoctorDTO> doctors)
