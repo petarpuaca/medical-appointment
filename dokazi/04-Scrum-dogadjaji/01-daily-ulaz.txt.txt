@@ -1,0 +1,14 @@
+Na osnovu sledećih beležaka sa simuliranog Daily Scrum-a sažmi napredak ka cilju sprinta. Odvojeno navedi prepreku i dogovoreni sledeći korak. Koristi samo informacije iz beležaka. Ako vlasnik koraka ili rok nije dogovoren, nemoj ga dodavati.
+
+Cilj sprinta omogućiti CSV izvoz slobodnih termina i proveriti ga na kontrolnom skupu.
+
+Stavke iz plana sprinta
+S1 — Izvoz slobodnih termina za izabrani period.
+S2 — Priprema kontrolnog skupa slobodnih i zauzetih termina.
+S3 — Provera CSV izvoza na kontrolnom skupu.
+
+Beleške
+- Za S1 je pripremljena prva verzija API-ja za izvoz. Proveren je jedan ispravan unos datuma, ali još nije provereno da li CSV izostavlja zauzete termine.
+- Za S2 su pripremljeni slobodni termini. U kontrolnom skupu još nema zauzetog termina unutar izabranog perioda.
+- Provera S3 nije započeta jer kontrolni skup još ne omogućava da se proveri izostavljanje zauzetog termina.
+- Dogovoreno je da se prvo doda jedan zauzeti termin u izabrani period, pa tek onda pokrene S3. Nisu određeni vlasnik tog koraka ni rok.

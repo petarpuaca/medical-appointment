@@ -1,0 +1,1 @@
+Osoblju recepcije potreban je izvoz slobodnih termina za izabrani period, kako bi raspored mogli da pregledaju izvan aplikacije.

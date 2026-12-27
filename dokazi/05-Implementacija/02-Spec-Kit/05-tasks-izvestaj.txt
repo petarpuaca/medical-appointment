@@ -1,0 +1,38 @@
+ZADACI — CSV IZVOZ SLOBODNIH TERMINA
+Datum: 2026-12-26
+Grana: thesis-speckit
+Izvor: <SPECKIT_REPO>\specs\001-export-available-slots\tasks.md
+SHA-256 kopije: FEB44724344E01A538CDBAB504C87E25CB25867B03A85B87CF777D591E29AD17
+
+Provere
+Setup-tasks.ps1 -Json je učitao aktivni šablon i potvrdio direktorijum
+funkcionalnosti i četiri grupe prateće dokumentacije. Konfiguracija hookova
+nije postojala pre ni posle koraka. Proveren je format svih 15 zadataka,
+redosled i jedinstvenost oznaka, konkretne putanje i oznaka US1 za devet
+zadataka priče. Proverena je veza svake stavke FR-001 do FR-008 sa postojećim
+oznakama. Git diff --check je prošao. Kopija i izvor imaju isti SHA-256.
+
+Pokrivenost
+FR-001 — T003, T010, T011, T014
+FR-002 — T004, T008, T014
+FR-003 — T004, T008, T010, T014
+FR-004 — T003, T005, T009, T011, T014
+FR-005 — T003, T011, T014
+FR-006 — T004, T005, T008, T009, T010, T014
+FR-007 — T006, T007, T014
+FR-008 — T001, T002, T003, T004, T005, T006, T007, T013
+
+Zavisnosti
+T001 pa T002. T003–T007 mogu se pisati paralelno u različitim testnim
+fajlovima nad odvojenim fixture-ima. Nakon pripreme testova, T008 i T009
+mogu teći paralelno. T010 zavisi od njih, a T011 od T010.
+T012 i T013 slede završetak akcije. T014 je kasnija ručna HTTP/SQL provera.
+T015 evidentira stvarne ishode i može biti dopunjen posle T014.
+
+Nedostaci i granice
+Nema nepokrivenih FR zahteva u listi. Stvarna pokrivenost rubnih slučajeva
+u postojećem skupu MedicalAppointment_Master_Baseline potvrđuje se pri
+ručnoj proveri. Ako nije moguće bezbedno pokretanje bez upisa u bazu,
+provera se evidentira kao neizvršena. Automatizovani testovi koriste samo
+izolovane memorijske fixture-e. U ovom koraku build, testovi i ručni
+zahtevi nisu pokrenuti. Nema implementacije, izmena baze, commita ni pusha.

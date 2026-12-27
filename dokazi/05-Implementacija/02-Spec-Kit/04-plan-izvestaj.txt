@@ -1,0 +1,33 @@
+TEHNIČKI PLAN — CSV IZVOZ SLOBODNIH TERMINA
+Datum: 2026-12-26
+Git grana: thesis-speckit
+Setup-plan.ps1 -Json je uspešno učitao šablon i vratio logičko ime funkcionalnosti
+001-export-available-slots u polju BRANCH. Git grana je zasebno proverena.
+Specifikacija: <SPECKIT_REPO>\specs\001-export-available-slots\spec.md
+Projektni principi: <SPECKIT_REPO>\.specify\memory\constitution.md
+
+Provera principa pre i posle dizajna: svih šest prolazi.
+I: postojeći kontroler, servis, repozitorijum i exporter dobijaju namenske metode.
+II: postojeći JSON i CSV ugovori pokriveni su planom regresionih provera.
+III: postojeći model i paketi aplikacije ostaju osnova, bez planiranih izmena šeme,
+seedera ili postojećih podataka.
+IV: obim je jedan novi izvoz.
+V: izolovani testni projekat i odvojena namenska SQL baza za integracionu proveru.
+VI: vodič odvojeno evidentira build, izvršene testove i neizvršene provere.
+
+Otvorena pitanja: nema blokirajućih pitanja dizajna. Ponavljanje vrednosti
+query parametara ostaje izvan definisanog ugovora. Dostupnost namenskog SQL
+Servera i sprovođenje stvarne HTTP/SQL provere utvrđuju se pri realizaciji.
+
+Provera dokumenata: proverene su putanje, popunjenost šablona i SHA-256 kopija.
+SHA-256 specifikacije je isti kao pre planiranja. Git diff --check je prošao.
+Nema izmena praćenih fajlova. Konfiguracija hookova nije postojala pre ili posle.
+Build, automatizovani testovi i HTTP/SQL provera nisu izvršeni u fazi planiranja.
+Nisu kreirani zadaci ni implementacija. Nema commita ni pusha.
+
+Izvorne putanje i kopije
+<SPECKIT_REPO>\specs\001-export-available-slots\plan.md -> <DOKAZI>\05-Implementacija\02-Spec-Kit\04-plan.md
+<SPECKIT_REPO>\specs\001-export-available-slots\research.md -> <DOKAZI>\05-Implementacija\02-Spec-Kit\04-prateci-dokumenti\research.md
+<SPECKIT_REPO>\specs\001-export-available-slots\data-model.md -> <DOKAZI>\05-Implementacija\02-Spec-Kit\04-prateci-dokumenti\data-model.md
+<SPECKIT_REPO>\specs\001-export-available-slots\quickstart.md -> <DOKAZI>\05-Implementacija\02-Spec-Kit\04-prateci-dokumenti\quickstart.md
+<SPECKIT_REPO>\specs\001-export-available-slots\contracts\available-slots-export.md -> <DOKAZI>\05-Implementacija\02-Spec-Kit\04-prateci-dokumenti\contracts\available-slots-export.md

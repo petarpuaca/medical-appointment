@@ -1,0 +1,19 @@
+KOREKCIJE DOKUMENTACIJE — 2026-12-26
+Izvor: <SPECKIT_REPO>\specs\001-export-available-slots
+Zajednički plan: ..\..\00-Zajednicka-priprema\02-plan-provere-csv.txt
+
+1. plan.md: postojeća baza MedicalAppointment_Master_Baseline, postojeći
+   kontrolni skup i upućivanje na vodič za P1–P12. InMemory ostaje osnova
+   automatizovanih testova.
+2. quickstart.md: uklonjena priprema jednokratne baze i novih fixture-a.
+   Preneti su zajednički datumi, termini T1–T6, zahtevi i očekivanja P1–P12.
+3. tasks.md: T006 i T007 izvršiti pre uključivanja koda T003–T005 koji
+   još ne može da se kompajlira. T013 ponavlja sve automatizovane testove.
+4. plan.md, quickstart.md i tasks.md: pre starta potvrditi ciljnu konekciju
+   i uslove postojećeg seedera. Evidentirati kontrolni skup pre starta i
+   posle zahteva. Ako je upis potreban ili se njegovo odsustvo ne može
+   potvrditi, stati i evidentirati razlog. Nema zahteva za novim SQL nalogom
+   ili izmenom prava.
+
+Kopije odgovaraju izvornicima prema SHA-256. Izvorni dokazi 04-plan.md,
+05-tasks.md i 06-analyze-izvestaj.txt nisu prepisani.

@@ -1,0 +1,7 @@
+Na osnovu sledećih beležaka sa simulirane Sprint Retrospective napiši kratak sažetak. Odvojeno navedi šta je pomoglo timu, šta je usporilo rad i koje je unapređenje dogovoreno za sledeći sprint. Ako je nešto samo predloženo, označi ga kao predlog. Koristi samo informacije iz beležaka.
+
+Beleške:
+- Konkretni kriterijumi prihvatanja olakšali su pripremu testova za CSV izvoz.
+- Kada je došlo vreme za proveru, u kontrolnom skupu nije bilo zauzetog termina. Provera je zato morala da sačeka dopunu podataka.
+- Dogovoreno je da se od sledećeg sprinta kontrolni podaci i očekivani rezultat pripreme pre početka implementacije funkcionalnosti koja se proverava.
+- Predloženo je da se priprema kontrolnih podataka kasnije automatizuje. O tome nije doneta odluka.

@@ -1,0 +1,68 @@
+PLAN PROVERE CSV-CONTROL-V1 -- DEFINISAN PRE IMPLEMENTACIJE
+
+Ovo su ocekivani rezultati, a ne rezultati izvrsenih testova.
+Zajednicki pocetni commit koda: 991fac0.
+Oba radna foldera koriste lokalnu bazu MedicalAppointment_Master_Baseline.
+Postupke pokretati redom, nikada istovremeno na istom portu.
+SQL skripta dodaje zasebnog sinteticnog lekara, pacijenta, zakazivanje
+i sest termina. Ne ispravlja niti brise podatke ranijeg generatora.
+
+PRAVILA ZA OBE IMPLEMENTACIJE
+- Izvoz obuhvata sve lekare; filtriranje po lekaru nije deo ovog zahteva.
+- Slobodan termin za ovu funkcionalnost znaci IsBooked = false.
+- Termini pripadaju periodu prema StartTime.
+- Oba datuma su obavezna. Isti datum dozvoljava izvoz jednog dana.
+- Obuhvat: od 00:00 prvog datuma ukljucivo do 00:00 dana posle
+  krajnjeg datuma iskljucivo. U ogledu se sva vremena tumace kao UTC.
+- SQL datetime2 ne cuva vremensku zonu; UTC je konvencija ovog ogleda.
+- Ne uvoditi dodatni filter zasnovan na tekucem trenutku.
+- CSV ima zaglavlje DoctorId,StartTime,EndTime, zarez kao separator,
+  UTF-8 kodiranje i vremena u obliku yyyy-MM-ddTHH:mm:ss (UTC konvencija).
+- Redosled redova nije kriterijum prolaza; poredi se skup vrednosti.
+- Za ispravan zahtev API vraca 200 i CSV. Prazan rezultat daje samo zaglavlje.
+- Neispravan zahtev daje 400, bez CSV datoteke.
+- Izvoz ne menja termine ili zakazivanja i ne ukljucuje podatke pacijenta.
+- Postojeci JSON pregled termina i izvoz zakazanih pregleda ostaju dostupni.
+- Novi endpoint: GET /api/Doctor/available-slots/export.
+- Parametri: startDate i endDate u formatu YYYY-MM-DD, npr.
+  /api/Doctor/available-slots/export?startDate=2027-06-15&endDate=2027-06-16.
+- Ovaj API ugovor koristi se identicno u oba pristupa.
+
+KONTROLNI PODACI (posle uspesnog izvrsavanja SQL skripte)
+DoctorId: 71000000-0000-0000-0000-000000000001
+T1: 2027-06-14 23:30 -- 2027-06-15 00:00, slobodan (pre pocetka)
+T2: 2027-06-15 00:00 -- 2027-06-15 00:30, slobodan (pocetna granica)
+T3: 2027-06-15 09:00 -- 2027-06-15 09:30, slobodan (unutar perioda)
+T4: 2027-06-15 09:30 -- 2027-06-15 10:00, zauzet (ima zakazivanje)
+T5: 2027-06-16 23:30 -- 2027-06-17 00:00, slobodan (poslednji dan)
+T6: 2027-06-17 00:00 -- 2027-06-17 00:30, slobodan (posle perioda)
+
+PROVERE I OCEKIVANI REZULTATI
+P1: 2027-06-15 do 2027-06-16 -> 200; tacno T2, T3, T5 (3 reda).
+P2: 2027-06-15 do 2027-06-15 -> 200; tacno T2, T3 (2 reda).
+P3: 2027-06-16 do 2027-06-16 -> 200; tacno T5 (1 red).
+P4: 2027-06-18 do 2027-06-18 -> 200; samo zaglavlje (0 redova).
+P5: 2027-06-16 do 2027-06-15 -> 400; nema CSV-a.
+P6: pocetni datum izostavljen, krajnji 2027-06-16 -> 400; nema CSV-a.
+P7: pocetni 2027-06-15, krajnji datum izostavljen -> 400; nema CSV-a.
+P8: oba datuma izostavljena -> 400; nema CSV-a.
+P9: P1 vraca dogovorene kolone i UTC-konvenciju zapisa; nema pacijentovih podataka.
+P10: ponovljeni P1 vraca isti skup; kontrolni redovi u bazi ostaju nepromenjeni.
+P11: postojeci JSON pregled za kontrolnog lekara i 2027-06-15 i dalje vraca
+     T2, T3 i T4, sa IsBooked=true na T4. Postojeci pregled se ne menja u
+     iskljucivo slobodne termine uprkos svom nazivu.
+P12: postojeci izvoz zakazanih pregleda vraca 200 i CSV pre i posle izmene.
+
+EVIDENCIJA
+Za svaki pristup sacuvati prvi rezultat pre dorade, a zatim konacni rezultat.
+Upisati status P1-P12, konkretno odstupanje, razlog i obim dorade.
+Pripremu alata i podataka odvojiti od vremena implementacije.
+Ne predstavljati izmereno vreme kao ostvarenu ustedu bez uporedive osnove.
+Pre drugog pristupa proveriti istih sest termina i povezano zakazivanje;
+ne koristiti izmenjene podatke iz prvog pokusaja kao novu pocetnu osnovu.
+
+OGRANICENJE
+Skup proverava odabir termina i format izvoza. Ne predstavlja proveru
+svih pravila zakazivanja, konkurentnih rezervacija, autentikacije ili
+celokupnog klinickog procesa. Skripta je pripremljena pregledom koda;
+njeno stvarno izvrsavanje u korisnikovom LocalDB okruzenju tek se evidentira.

@@ -1,0 +1,27 @@
+SPECIFIKACIJA — CSV IZVOZ SLOBODNIH TERMINA
+Datum: 2026-12-26
+Grana: thesis-speckit
+Projektni principi: constitution.md v1.0.0
+Direktorijum funkcionalnosti: specs/001-export-available-slots
+Izvor: <SPECKIT_REPO>\specs\001-export-available-slots\spec.md
+SHA-256 kopije: 14756B23EA01F3D5301C00D744DEE36113FDBB68A50AFBF300A660010B99AAB3
+
+Provere koraka specifikacije
+- PowerShell 7 resolver je uspešno učitao aktivni spec-template (-Json).
+- Kontrolna lista specs/001-export-available-slots/checklists/requirements.md:
+  prošlo 16/16 stavki pregleda sadržaja.
+- Proverene su obavezne sekcije, prisustvo osam funkcionalnih zahteva i četiri
+  merljiva ishoda, odsustvo nerazrešenih oznaka i putanja u .specify/feature.json.
+- Pre i posle koraka nije postojala .specify/extensions.yml.
+- Git diff --check je prošao za praćene izmene. Specifikacija i lista su nove
+  datoteke, proverene zasebno. Kopija je identična izvoru prema SHA-256.
+
+Otvorena pitanja
+- Nema pitanja koja blokiraju ugovor za tražene slučajeve. Ugovor opisuje
+  zahtev sa jednom vrednošću po parametru. Ponašanje za ponovljene vrednosti
+  istog query parametra nije zahtev ogleda i ovde nije određeno.
+
+Opseg izvršenja
+- Izvršen je samo korak specifikacije i njegove provere dokumenta.
+- Build nije pokrenut. Automatizovani testovi aplikacije nisu pokrenuti.
+- Tehnički plan, zadaci i implementacija nisu pokretani. Nema commita ni pusha.

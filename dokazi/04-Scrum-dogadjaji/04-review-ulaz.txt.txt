@@ -1,0 +1,13 @@
+Na osnovu beležaka sa simuliranog Sprint Review-a napiši kratak sažetak.
+Odvojeno navedi: šta je prikazano i provereno, koju je povratnu informaciju
+dala recepcija i šta je dogovoreno. Koristi samo informacije iz beležaka.
+Nemoj predstavljati predlog kao odobren zahtev.
+
+Beleške:
+- Prikazan je CSV izvoz slobodnih termina za izabrani period.
+- Na kontrolnom skupu je prikazano da je slobodan termin uključen u CSV,
+  a da zauzeti termin iz istog perioda nije uključen.
+- Predstavnik recepcije predložio je da se izvoz ubuduće može ograničiti
+  na jednog lekara.
+- Dogovoreno je da se predlog evidentira za kasnije razmatranje.
+  Nije odlučeno da se razvije niti da uđe u sledeći sprint.

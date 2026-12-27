@@ -1,0 +1,83 @@
+# Izveštaj o usklađenosti specifikacije
+
+Datum — 2026-12-26
+Grana — thesis-speckit
+Funkcionalnost — specs/001-export-available-slots
+
+## Obim i način provere
+
+Provera preduslova Spec Kit-a (check-prerequisites.ps1 -Json -RequireSpec
+-RequireTasks -IncludeTasks) uspela je i potvrdila direktorijum funkcionalnosti.
+Pregledani su constitution.md, spec.md, plan.md, tasks.md, research.md,
+data-model.md, quickstart.md, contracts/available-slots-export.md i
+checklists/requirements.md. Konfiguracija extension hookova nije postojala
+pre ni posle analize. Projektni dokumenti nisu menjani.
+
+## Nalazi
+
+| ID | Kategorija | Ozbiljnost | Dokument i odeljak | Posledica po realizaciju | Predlog korekcije |
+| --- | --- | --- | --- | --- | --- |
+| I1 | Nedoslednost u pripremi ručne provere | VISOKA | quickstart.md, Stvarni HTTP i SQL Server, redovi 19–24, naspram tasks.md, T014; plan.md, Technical Context i Plan provera | Vodič kao korak traži pripremu jednokratne baze i fixture-a. T014 izričito koristi već pripremljeni MedicalAppointment_Master_Baseline. Osoba koja prati samo vodič može nepotrebno uspostaviti drugu bazu i proveriti pogrešan skup. Plan koristi generičko ime namenske baze, što samo po sebi dopušta pripremljenu bazu. | U quickstart.md navesti postojeći MedicalAppointment_Master_Baseline i korišćenje njegovih podataka bez pripreme nove baze, migracija ili generisanja zapisa. U planu identifikovati istu bazu kao namensku za kasniju ručnu proveru. Zadržati izolovane InMemory testove. |
+| U1 | Nepotpuna zaštita prilikom starta | VISOKA | quickstart.md, Stvarni HTTP i SQL Server, redovi 21–30; tasks.md, T014; constitution.md, III | Komanda proverava samo da je promenljiva za konekciju popunjena. Vodič traži i ručnu proveru cilja, ali ne zahteva konekciju sa pravima samo za čitanje niti potvrdu da startup seeder može da završi bez upisa. Poređenje stanja počinje posle starta, pa ne bi registrovalo izmenu nastalu pri startu. T014 već zahteva bezbedan start. Izmena podataka nije utvrđena. | U vodič preneti uslove iz T014. Pre pokretanja potvrditi server i tačan katalog, koristiti nalog samo za čitanje i potvrditi da postojeći seeder neće zahtevati upis. Ako to nije moguće, zabeležiti ručnu proveru kao neizvršenu. Zadržati snimak pre i posle zahteva kao dokaz o ponašanju izvoza. |
+| U2 | Redosled početne regresione provere | SREDNJA | tasks.md, Zavisnosti i redosled, redovi 59–62; T003–T007 | Dokument dopušta očekivani pad kompilacije novih testova, a u istom koraku očekuje prolaz regresija. Ako se svi testovi nalaze u jednom projektu sa direktnim pozivima još nepostojećih metoda, taj projekat ne može izvršiti ni regresije dok se ne kompajlira. Mogućnost paralelnog pisanja testova ostaje ispravna. | T006 i T007 pokrenuti kao početnu proveru pre uključenja testnog koda koji još ne može da se kompajlira, ili odvojiti u vremenu integrisanje nekompajlirajućih fajlova. Po završetku ponoviti sve u T013. |
+| U3 | Referentni podaci za ručne primere | SREDNJA | quickstart.md, Stvarni HTTP i SQL Server, primeri curl i očekivani ishodi; tasks.md, T014 | Vodič ima fiksne datume i traži poređenje sa očekivanim redovima, ali ne kaže da datume primera treba vezati za već pripremljeni skup. Na postojećoj bazi to može dokazati samo prazan izvoz ili ostaviti rezultat bez poznatog očekivanja. | Pre zahteva odabrati datume i očekivane redove na osnovu postojećeg kontrolnog skupa, bez izmena podataka. Ograničene scenarije posebno evidentirati kao neproverene, kako T014 već predviđa. |
+
+## Pokrivenost funkcionalnih zahteva
+
+| Zahtev | Pokriven | Zadaci | Provera |
+| --- | --- | --- | --- |
+| FR-001 | Da | T003, T010, T011, T014 | Direktna validacija i uspešan rezultat akcije. T014 potvrđuje rutu i vezivanje query parametara kroz HTTP. |
+| FR-002 | Da | T004, T008, T014 | Više lekara i tačan izbor samo slobodnih termina. |
+| FR-003 | Da | T004, T008, T010, T014 | UTC granice, jedan i više dana, prošlost, preklapanja i maksimalan datum. T014 proverava ponašanje SQL Servera gde skup to dopušta. |
+| FR-004 | Da | T003, T005, T009, T011, T014 | Uspešan rezultat, UTF-8, kolone, format i prazna datoteka sa zaglavljem. T014 utvrđuje stvarni HTTP status i zaglavlja. |
+| FR-005 | Da | T003, T011, T014 | Nedostajući i neispravni datumi daju 400 bez CSV-a. |
+| FR-006 | Da | T004, T005, T008, T009, T010, T014 | Odsustvo podataka pacijenata, čitajući upit i poređenje stanja pre i posle zahteva. |
+| FR-007 | Da | T006, T007, T014 | Regresije postojeće JSON i CSV rute. |
+| FR-008 | Da | T001, T002, T003–T007, T013 | Izolovani automatizovani testovi i evidencija njihovog izvršavanja. |
+
+SC-001 do SC-004 proverljivi su kroz navedene zadatke. Ne zahtevaju dodatnu
+infrastrukturu. T012 i T015 služe završnoj proveri i dokazima iz principa VI.
+Nema nepovezanih zadataka.
+
+## Pokrivenost polja modela
+
+| Polja | Kanonski izvor | Implementacioni zadaci | Usklađenost |
+| --- | --- | --- | --- |
+| Period zahteva.startDate, Period zahteva.endDate | data-model.md, Period zahteva | T010, T011 | Validni datumi i poluotvoren period. |
+| AvailablilitySlot.DoctorId, AvailablilitySlot.IsBooked, AvailablilitySlot.StartTime | data-model.md, Postojeći AvailablilitySlot | T008, T009 gde se polje izvozi | Svi lekari, slobodni termini, izbor po vremenu početka. |
+| AvailablilitySlot.EndTime | data-model.md, Postojeći AvailablilitySlot | T009 | Izlazno polje, bez primene pri izboru termina. |
+| Red CSV-a.DoctorId, Red CSV-a.StartTime, Red CSV-a.EndTime | data-model.md, Red CSV-a | T009 | Ugovorene izlazne kolone i redosled. |
+
+Id postoji u postojećem entitetu bez nove restrikcije za ovaj izvoz. Nema
+nerešenih citata ograničenih polja niti oprečnih pravila za navedena polja.
+
+## Potvrđene usklađenosti
+
+- Ruta, format ulaznih datuma, HTTP 200/400, tumačenje datetime2 kao UTC,
+  izostanak filtera prema sada i granice prema StartTime dosledni su.
+  Eksplicitni yyyy-MM-dd za .NET validaciju ima isto značenje kao YYYY-MM-DD
+  u ugovoru. Izuzetak u planu za maksimalan datum čuva istu matematičku granicu.
+- UTF-8, zarez, zaglavlje, format vremena i slučaj bez redova imaju isto
+  značenje. Ugovor upućuje na specifikaciju za pravila izbora. Predloženi
+  naziv preuzimanja ne menja kriterijume prihvatanja. Ponovljeni query
+  parametri ostaju izvan definisanog ugovora.
+- T003–T007 imaju različite fajlove i odvojene memorijske fixture-e. T008
+  i T009 menjaju različite interfejse i klase. T010 čeka oba, a T011 čeka
+  servis. Faze builda, testova i izveštavanja imaju utvrđen redosled.
+- Postojeće rute imaju zasebne regresije. Plan i zadaci čuvaju postojeće
+  slojeve, šemu, seeder, podatke, verzije paketa aplikacije, UI i autentikaciju.
+- Automatizovana i kasnija ručna provera jasno su razdvojene. InMemory
+  potvrđuje ponašanje komponenti uz kontrolisane podatke. Stvarni HTTP/SQL
+  tok potreban je za pipeline, prevod i izvršenje SQL upita i semantiku
+  datetime2. Quickstart ne propisuje eksplicitnu komandu za migraciju.
+  Njegova priprema jednokratne baze je nedoslednost opisana u I1.
+
+## Metrike i dalji koraci
+
+- 8 funkcionalnih zahteva, 15 zadataka, pokrivenost zahtevâ 8/8 (100%).
+- 4 nalaza, od toga 2 visoka i 2 srednja. Nema kritičnih nalaza, dupliranih
+  zahteva ni nejasnoća u odobrenom poslovnom ugovoru.
+- Pre ručne provere uskladiti quickstart.md sa T014 i navesti preduslove
+  bezbednog starta. U tasks.md pojasniti izvršavanje početnih regresija.
+- Build, testovi, implementacija, HTTP zahtevi i pristup bazi nisu izvršeni.
+  Commit i push nisu rađeni.

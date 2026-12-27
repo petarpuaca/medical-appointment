@@ -1,0 +1,63 @@
+Implementiraj CSV izvoz slobodnih termina u postojećoj aplikaciji.
+Ovo je razvoj kroz direktne instrukcije, bez Spec Kit-a.
+
+Pre izmene proveri da je Git grana thesis-direct, a početni commit
+991fac0. Ako postoje neočekivane lokalne izmene, prijavi ih i stani.
+
+Zahtev:
+Kao zaposleni na recepciji, želim da preuzmem CSV sa slobodnim
+terminima za izabrani period, kako bih pregledao raspored izvan aplikacije.
+
+API:
+GET /api/Doctor/available-slots/export
+Parametri: startDate i endDate, u formatu YYYY-MM-DD.
+
+Pravila:
+- Oba datuma su obavezna. Krajnji ne sme biti pre početnog.
+  Isti datum znači izvoz jednog dana.
+- Izvoz obuhvata sve lekare i samo termine sa IsBooked = false.
+- Period se određuje prema StartTime: od 00:00 početnog datuma
+  uključivo do 00:00 dana posle krajnjeg datuma isključivo.
+- Vremena se u ovom ogledu tumače kao UTC. Ne dodaj filter prema
+  trenutnom datumu i vremenu.
+- CSV koristi UTF-8, zarez i zaglavlje:
+  DoctorId,StartTime,EndTime
+  Format vremena: yyyy-MM-ddTHH:mm:ss.
+  Redosled redova nije kriterijum prihvatanja.
+- Ispravan zahtev vraća HTTP 200 i CSV. Prazan rezultat daje
+  samo zaglavlje.
+- Nedostajući ili neispravni datumi vraćaju HTTP 400 bez CSV-a.
+- Izvoz ne sadrži podatke o pacijentima i ne menja stanje baze.
+- Sačuvaj ponašanje postojećeg JSON pregleda termina i CSV izvoza
+  zakazanih pregleda.
+
+Ograničenja:
+- Poštuj postojeću slojnu organizaciju. Razmotri postojeći CSV exporter.
+- Ne menjaj šemu baze, seeder, postojeće podatke ili verzije paketa aplikacije.
+- Ne dodaj korisnički interfejs, autentikaciju ili filtriranje po lekaru.
+- Možeš dodati testni projekat i njegove zavisnosti.
+- Automatizovani testovi ne smeju menjati zajedničku lokalnu bazu.
+- Ne koristi Spec Kit. Ne radi commit niti push.
+
+Pregledaj kod, implementiraj funkcionalnost, pokreni build i odgovarajuće
+testove. Ako neku proveru ne možeš da izvršiš, navedi razlog.
+Na kraju navedi izmenjene fajlove, izvršene komande, rezultate provera
+i šta je ostalo neprovereno.
+
+Dokumentovanje:
+U folderu
+<DOKAZI>\05-Implementacija\01-Direktne-instrukcije
+sačuvaj:
+1. Ovu instrukciju u 01-prompt.txt.
+2. Završni izveštaj u 02-prvi-izvestaj-codex.txt.
+3. Git diff praćenih fajlova u 03-prvi-diff.patch i Git status u
+   04-git-status.txt. U izveštaju popiši i sve novonastale fajlove,
+   jer oni nisu obuhvaćeni običnim git diff-om.
+4. Vreme početka i završetka ovog pokušaja u izveštaju.
+
+Pri korišćenju putanje u terminalskim komandama stavi je pod navodnike,
+jer naziv foldera sadrži razmake.
+
+Ne prepisuj postojeće dokaze. Ako fajl već postoji, sačuvaj novu
+verziju pod slobodnim nazivom. Za pisanje u folder sa dokazima
+zatraži dodatnu dozvolu ako je potrebna.

@@ -1,0 +1,101 @@
+PRIPREMA GITHUB SPEC KIT OKRUŽENJA
+Datum: 26.12.2026. (Europe/Budapest)
+Radni folder: <SPECKIT_REPO>
+Grana: thesis-speckit
+Početni i završni HEAD: 991fac0499e5c98ab4897b8e017484a8c47f2c1b
+Početno radno stablo: čisto, uključujući proveru nepraćenih datoteka.
+
+VERZIJE
+Git: 2.49.0.windows.1
+uv: 0.14.0 (5fa93ac02, x86_64-pc-windows-msvc)
+Python: 3.13.9 (<PYTHON_3_13>\python.exe)
+PowerShell: 7.7.1
+Specify CLI: 1.5.1, zvanični github/spec-kit tag v1.5.1
+Commit izdanja: 76b80b5f439b7413978c2b28c752a09f92918b3e
+Izvor: https://github.com/github/spec-kit/releases/tag/v1.5.1
+
+IZVRŠENE KOMANDE ZA PRIPREMU I PROVERU
+Get-Location
+git branch --show-current
+git rev-parse HEAD
+git rev-parse '991fac0^{commit}'
+git status --porcelain=v1 --untracked-files=all
+git --version
+Get-Command uv,python,py,pwsh,specify -ErrorAction SilentlyContinue
+python --version
+winget install --id astral-sh.uv --exact --source winget --accept-package-agreements --accept-source-agreements
+winget install --id Microsoft.PowerShell --exact --source winget --accept-package-agreements --accept-source-agreements
+$env:Path += ';' + [Environment]::GetEnvironmentVariable('Path','User') + ';' + [Environment]::GetEnvironmentVariable('Path','Machine')
+uv --version
+pwsh --version
+uv tool list
+uv tool dir --bin
+Get-AppxPackage '*PowerShell*' | Select-Object Name,InstallLocation
+$uvExe = Get-ChildItem -LiteralPath "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\astral-sh.uv_Microsoft.Winget.Source_8wekyb3d8bbwe" -Recurse -Filter uv.exe | Select-Object -First 1 -ExpandProperty FullName
+& $uvExe --version
+& $uvExe tool install --python '<PYTHON_3_13>\python.exe' specify-cli --from 'git+https://github.com/github/spec-kit.git@v1.5.1'
+& $uvExe tool update-shell
+& $uvExe tool dir --bin
+pwsh --version
+$env:Path += ';<KORISNICKI_PROFIL>\.local\bin'
+specify version
+specify init --help
+Get-Command codex -ErrorAction SilentlyContinue | Select-Object Source
+Get-ChildItem -Force -Name
+git status --short --ignored --untracked-files=normal
+git ls-files -- '.specify' '.agents' '.codex' '*speckit*'
+Test-Path -LiteralPath '.specify'
+Test-Path -LiteralPath '.agents'
+Test-Path -LiteralPath '.codex'
+Test-Path -LiteralPath 'AGENTS.md'
+specify init --here --force --non-interactive --integration codex --script ps
+git --no-pager diff
+git --no-pager diff --cached
+git diff --check
+git status --short --branch --untracked-files=all
+git rev-parse HEAD
+Get-Content -LiteralPath '.specify/integration.json'
+Get-ChildItem -LiteralPath '.specify/scripts/powershell' -Name
+
+REZULTAT I ZAPAŽANJA
+- Git i Python su već bili dostupni. WinGet je instalirao uv i PowerShell 7 iz zvaničnih paketa.
+- Nakon instalacije uv nije bio dostupan po imenu u postojećoj sesiji. Za instalaciju Specify CLI-ja korišćena je direktna putanja do uv.exe iz WinGet paketa. Direktorijum <KORISNICKI_PROFIL>\.local\bin već je bio u korisničkom PATH-u.
+- MSIX alias za pwsh nije mogao da se pokrene u ograničenom okruženju. Provera van njega potvrdila je PowerShell 7.7.1. Dodatna instalacija nije bila potrebna.
+- Pre inicijalizacije nisu postojale projektne putanje .specify, .agents ni .codex. Opcija --force omogućila je neinteraktivnu inicijalizaciju u nepraznom folderu. Postojeće datoteke nisu prepisane.
+- Provera agenta je obavljena. CLI je pronašao codex.exe iz VS Code dodatka. Opcija --ignore-agent-tools nije korišćena.
+- Inicijalizacija je kopirala početni šablon za constitution. Koraci constitution, specify, plan i implement nisu pokretani.
+- Git diff, git diff --cached i git diff --check nisu prijavili izmene praćenih datoteka. Git status pokazao je samo nove, nepraćene Spec Kit datoteke.
+- Aplikacioni kod, baza, podaci i verzije NuGet paketa nisu menjani. Kod iz medical-direct nije preuziman. Commit i push nisu rađeni.
+- U Codex razgovoru u VS Code-u komande se pozivaju prefiksom $, npr. $speckit-constitution, $speckit-specify, $speckit-plan, $speckit-tasks i $speckit-implement.
+
+DODATE DATOTEKE
+.agents/skills/speckit-analyze/SKILL.md
+.agents/skills/speckit-checklist/SKILL.md
+.agents/skills/speckit-clarify/SKILL.md
+.agents/skills/speckit-constitution/SKILL.md
+.agents/skills/speckit-converge/SKILL.md
+.agents/skills/speckit-implement/SKILL.md
+.agents/skills/speckit-plan/SKILL.md
+.agents/skills/speckit-specify/SKILL.md
+.agents/skills/speckit-tasks/SKILL.md
+.specify/.gitignore
+.specify/init-options.json
+.specify/integration.json
+.specify/integrations/codex.manifest.json
+.specify/integrations/speckit.manifest.json
+.specify/memory/.constitution-template.json
+.specify/memory/constitution.md
+.specify/scripts/powershell/check-prerequisites.ps1
+.specify/scripts/powershell/common.ps1
+.specify/scripts/powershell/create-new-feature.ps1
+.specify/scripts/powershell/markdown_sections.py
+.specify/scripts/powershell/resolve-template.ps1
+.specify/scripts/powershell/setup-plan.ps1
+.specify/scripts/powershell/setup-tasks.ps1
+.specify/templates/checklist-template.md
+.specify/templates/constitution-template.md
+.specify/templates/plan-template.md
+.specify/templates/spec-template.md
+.specify/templates/tasks-template.md
+.specify/workflows/speckit/workflow.yml
+.specify/workflows/workflow-registry.json

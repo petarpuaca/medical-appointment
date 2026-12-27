@@ -1,0 +1,35 @@
+CSV izvoz slobodnih termina — direktne instrukcije
+Početak: 2026-12-26T14:49:11.5750354+01:00
+Početno stanje: čisto radno stablo, grana thesis-direct, commit 991fac0.
+
+Implementirana je ruta GET /api/Doctor/available-slots/export. Proverava oba datuma i njihov redosled. Upit samo čita nezakazane termine svih lekara po UTC granicama polja StartTime. Postojeći CsvExporter formira UTF-8 CSV sa kolonama DoctorId,StartTime,EndTime i vremenima do sekunde. Naziv preuzete datoteke je available-slots.csv. Za 9999-12-31 gornja granica se izostavlja jer nijedan predstavljivi StartTime ne može biti u narednom danu.
+
+Izmenjeni praćeni fajlovi:
+- Backend/MedicalAppointment.Api/Controllers/DoctorController.cs
+- Backend/MedicalAppointment.Application/ExportCSV/ICsvExporter.cs
+- Backend/MedicalAppointment.Application/IServices/IDoctorService.cs
+- Backend/MedicalAppointment.Application/Services/DoctorService.cs
+- Backend/MedicalAppointment.Domain/IRepositories/IAvailabilitySlotRepository.cs
+- Backend/MedicalAppointment.Infrastructure/ExportCSV/CsvExporter.cs
+- Backend/MedicalAppointment.Infrastructure/Repositories/AvailabilitySlotRepository.cs
+- Backend/MedicalAppointment.slnx
+
+Novi izvorni fajlovi, izvan običnog git diff-a:
+- Backend/MedicalAppointment.Tests/AvailableSlotsExportTests.cs
+- Backend/MedicalAppointment.Tests/MedicalAppointment.Tests.csproj
+
+Izvršene komande i rezultati:
+- Get-Date -Format o, git branch --show-current, git rev-parse --short HEAD i git status --porcelain=v1 --untracked-files=all — zabeleženo vreme i potvrđeno početno stanje.
+- rg, Get-Content i Get-ChildItem — pregled rešenja, slojeva, podešavanja baze i dostupnih paketa. dotnet --info — provera SDK-a i instaliranih runtime verzija.
+- dotnet build Backend/MedicalAppointment.slnx — početna kompilacija aplikacije prošla, 0 grešaka. Prijavljena su postojeća upozorenja kompajlera i NU1900 zbog nedostupne NuGet provere ranjivosti.
+- dotnet test Backend/MedicalAppointment.slnx -p:NuGetAudit=false — prvi pokušaj blokiran pri preuzimanju testne zavisnosti (NU1301). Ponovljena komanda sa dodatnom dozvolom je prošla, 11 uspešnih, 0 neuspešnih, 0 preskočenih.
+- dotnet build Backend/MedicalAppointment.slnx --no-restore — završna kompilacija svih pet projekata prošla, 0 upozorenja i 0 grešaka.
+- dotnet test Backend/MedicalAppointment.slnx --no-build --no-restore — dodatno pokretanje u ograničenom okruženju zaustavljeno je jer se testni proces nije završavao. Prethodno pokretanje istih testova sa dodatnom dozvolom je prošlo.
+- git diff --check — prošao. git status --short --untracked-files=all — prikazao osam izmenjenih i dva nova izvorna fajla.
+- git diff --no-ext-diff --binary HEAD i git status --untracked-files=all — snimljeni kao dokazi.
+
+Testovi pozivaju kontroler, servis, repozitorijum i exporter uz zasebnu EF Core bazu u memoriji za svaki slučaj. Pokrivaju nevažeće datume, jednodnevni i višednevni period, dve granice perioda, više lekara, zakazane termine, prazan rezultat i maksimalni datum. Nisu provereni kompletan HTTP tok, izvršavanje nad SQL Serverom i postojeće rute kroz zasebne regresione testove. Postojeći JSON pregled i izvoz zakazanih pregleda pregledani su kroz izmene izvornog koda. Aplikacija nije pokretana nad zajedničkom lokalnom bazom, jer pri pokretanju izvršava seeder.
+
+Nisu rađeni commit ni push. Spec Kit nije korišćen.
+Završetak: 2026-12-26T14:53:22.5765009+01:00
+Sačuvani dokazi: 01-prompt.txt, 02-prvi-izvestaj-codex.txt, 03-prvi-diff.patch, 04-git-status.txt

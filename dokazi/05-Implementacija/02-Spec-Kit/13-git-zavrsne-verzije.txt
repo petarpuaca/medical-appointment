@@ -1,0 +1,25 @@
+ZAVRŠNE GIT VERZIJE
+
+Origin: github.com/petarpuaca/medical-appointment
+
+thesis-direct
+Commit: 8e36eaf91442991fd2744804e0b5254be7c5a7e5
+Poruka: Record direct-instruction CSV implementation
+GitHub putanja: https://github.com/petarpuaca/medical-appointment/commit/8e36eaf91442991fd2744804e0b5254be7c5a7e5
+Push: git push --porcelain origin refs/heads/thesis-direct:refs/heads/thesis-direct
+Prvi pokušaj je prekinut dok je Git Credential Manager čekao prijavu.
+Neinteraktivni pokušaj završio je kodom 128. Git nije mogao da dobije
+korisničko ime za HTTPS prijavu na GitHub. Objavljivanje nije potvrđeno.
+
+thesis-speckit
+Commit: 810e4a563c2792e291788bba425832d25c1508f4
+Poruka: Record Spec Kit CSV implementation and verification
+GitHub putanja: https://github.com/petarpuaca/medical-appointment/commit/810e4a563c2792e291788bba425832d25c1508f4
+Push: nije pokrenut nakon neuspeha prve grane. Commit je sačuvan lokalno.
+GitHub putanje su formirane iz commit identifikatora. Dostupnost na GitHub-u
+nije potvrđena.
+
+Commit obuhvata 53 pregledana fajla iz Backend, .agents, .specify i specs.
+Lokalni pokazivač .specify/feature.json ostao je izostavljen prema postojećem
+.gitignore pravilu. Radno stablo thesis-speckit je čisto. Nema force push-a,
+spajanja, promena main grane niti novih izmena koda tokom ovog koraka.

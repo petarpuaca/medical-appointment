@@ -1,0 +1,170 @@
+diff --git a/Backend/MedicalAppointment.Api/Controllers/DoctorController.cs b/Backend/MedicalAppointment.Api/Controllers/DoctorController.cs
+index 0ee94df..8d41f4d 100644
+--- a/Backend/MedicalAppointment.Api/Controllers/DoctorController.cs
++++ b/Backend/MedicalAppointment.Api/Controllers/DoctorController.cs
+@@ -1,4 +1,5 @@
+-﻿using MedicalAppointment.Application.DTOs.Doctor;
++﻿using System.Globalization;
++using MedicalAppointment.Application.DTOs.Doctor;
+ using MedicalAppointment.Application.DTOs.Patient;
+ using MedicalAppointment.Application.IServices;
+ using MedicalAppointment.Application.Services;
+@@ -103,6 +104,23 @@ namespace MedicalAppointment.Api.Controllers
+ 
+ 
+         
++        [HttpGet("available-slots/export")]
++        public async Task<IActionResult> ExportAvailableSlotsCsv(
++            [FromQuery] string? startDate, [FromQuery] string? endDate)
++        {
++            if (!DateOnly.TryParseExact(startDate, "yyyy-MM-dd", CultureInfo.InvariantCulture,
++                    DateTimeStyles.None, out var start) ||
++                !DateOnly.TryParseExact(endDate, "yyyy-MM-dd", CultureInfo.InvariantCulture,
++                    DateTimeStyles.None, out var end) ||
++                end < start)
++            {
++                return BadRequest("Provide valid startDate and endDate in yyyy-MM-dd format, with endDate on or after startDate.");
++            }
++
++            var csvBytes = await _service.ExportAvailableSlotsCsvAsync(start, end);
++            return File(csvBytes, "text/csv", "available-slots.csv");
++        }
++
+         [HttpGet("available-slots")]
+         public async Task<IActionResult> GetAvailableSlots(
+     [FromQuery] Guid? doctorId,
+diff --git a/Backend/MedicalAppointment.Application/ExportCSV/ICsvExporter.cs b/Backend/MedicalAppointment.Application/ExportCSV/ICsvExporter.cs
+index 5066f4d..0d788e1 100644
+--- a/Backend/MedicalAppointment.Application/ExportCSV/ICsvExporter.cs
++++ b/Backend/MedicalAppointment.Application/ExportCSV/ICsvExporter.cs
+@@ -1,3 +1,4 @@
++using MedicalAppointment.Application.DTOs.AvailableSlot;
+ using MedicalAppointment.Application.DTOs.Appointment;
+ using MedicalAppointment.Application.DTOs.Doctor;
+ using MedicalAppointment.Application.DTOs.Patient;
+@@ -13,6 +14,7 @@ namespace MedicalAppointment.Application.ExportCSV
+     {
+         byte[] ExportDoctors(List<ReturnDoctorDTO> dtoList);
+         byte[] ExportPatients(IEnumerable<ReturnPatientDTO> patients);
++        byte[] ExportAvailableSlots(IEnumerable<ReturnAvailabilitySlotDTO> slots);
+         byte[] ExportAppointments(IEnumerable<ReturnAppointmentDTO> appointments);
+     }
+ }
+diff --git a/Backend/MedicalAppointment.Application/IServices/IDoctorService.cs b/Backend/MedicalAppointment.Application/IServices/IDoctorService.cs
+index e5e5d9e..0be5bb8 100644
+--- a/Backend/MedicalAppointment.Application/IServices/IDoctorService.cs
++++ b/Backend/MedicalAppointment.Application/IServices/IDoctorService.cs
+@@ -21,6 +21,8 @@ namespace MedicalAppointment.Application.IServices
+ 
+         Task<List<ReturnAvailabilitySlotDTO>> GetAvailableSlotsByDoctorAndDate(Guid? doctorId, DateTime? date);
+ 
++        Task<byte[]> ExportAvailableSlotsCsvAsync(DateOnly startDate, DateOnly endDate);
++
+         Task<BulkInsertDoctorsResponse> BulkInsertAsync(List<CreateDoctorDTO> doctors);
+ 
+     }
+diff --git a/Backend/MedicalAppointment.Application/Services/DoctorService.cs b/Backend/MedicalAppointment.Application/Services/DoctorService.cs
+index 720cb50..987ce33 100644
+--- a/Backend/MedicalAppointment.Application/Services/DoctorService.cs
++++ b/Backend/MedicalAppointment.Application/Services/DoctorService.cs
+@@ -183,6 +183,23 @@ namespace MedicalAppointment.Application.Services
+ 
+             return doctor;
+         }
++        public async Task<byte[]> ExportAvailableSlotsCsvAsync(DateOnly startDate, DateOnly endDate)
++        {
++            var start = startDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
++            // No datetime2 value reaches midnight after the maximum date.
++            DateTime? endExclusive = endDate == DateOnly.MaxValue
++                ? null
++                : endDate.AddDays(1).ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
++
++            var slots = await _availabilitySlotRepository.GetFreeSlotsStartingInRangeAsync(start, endExclusive);
++            return _csvExporter.ExportAvailableSlots(slots.Select(slot => new ReturnAvailabilitySlotDTO
++            {
++                DoctorId = slot.DoctorId,
++                StartTime = slot.StartTime,
++                EndTime = slot.EndTime
++            }));
++        }
++
+         public async Task<List<ReturnAvailabilitySlotDTO>> GetAvailableSlotsByDoctorAndDate(
+      Guid? doctorId,
+      DateTime? date)
+diff --git a/Backend/MedicalAppointment.Domain/IRepositories/IAvailabilitySlotRepository.cs b/Backend/MedicalAppointment.Domain/IRepositories/IAvailabilitySlotRepository.cs
+index 3f9b2cc..d56aa7c 100644
+--- a/Backend/MedicalAppointment.Domain/IRepositories/IAvailabilitySlotRepository.cs
++++ b/Backend/MedicalAppointment.Domain/IRepositories/IAvailabilitySlotRepository.cs
+@@ -9,6 +9,8 @@ namespace MedicalAppointment.Domain.IRepositories
+ {
+     public interface IAvailabilitySlotRepository
+     {
++        Task<List<AvailablilitySlot>> GetFreeSlotsStartingInRangeAsync(DateTime start, DateTime? endExclusive);
++
+         Task<List<AvailablilitySlot>> GetByDoctorAndDateAsync(Guid? doctorId, DateTime? date);
+         Task<List<AvailablilitySlot>> GetSlotsInRangeAsync(Guid doctorId, DateTime start, DateTime end);
+         Task SaveChangesAsync();
+diff --git a/Backend/MedicalAppointment.Infrastructure/ExportCSV/CsvExporter.cs b/Backend/MedicalAppointment.Infrastructure/ExportCSV/CsvExporter.cs
+index 7149567..8cfbeaf 100644
+--- a/Backend/MedicalAppointment.Infrastructure/ExportCSV/CsvExporter.cs
++++ b/Backend/MedicalAppointment.Infrastructure/ExportCSV/CsvExporter.cs
+@@ -1,3 +1,4 @@
++using MedicalAppointment.Application.DTOs.AvailableSlot;
+ using MedicalAppointment.Application.DTOs.Appointment;
+ using MedicalAppointment.Application.DTOs.Doctor;
+ using MedicalAppointment.Application.DTOs.Patient;
+@@ -75,6 +76,20 @@ namespace MedicalAppointment.Infrastructure.ExportCSV
+             return Encoding.UTF8.GetBytes(sb.ToString());
+         }
+ 
++        public byte[] ExportAvailableSlots(IEnumerable<ReturnAvailabilitySlotDTO> slots)
++        {
++            var csv = new StringBuilder();
++            csv.AppendLine("DoctorId,StartTime,EndTime");
++
++            foreach (var slot in slots)
++            {
++                csv.AppendLine(FormattableString.Invariant(
++                    $"{slot.DoctorId},{slot.StartTime:yyyy-MM-ddTHH:mm:ss},{slot.EndTime:yyyy-MM-ddTHH:mm:ss}"));
++            }
++
++            return Encoding.UTF8.GetBytes(csv.ToString());
++        }
++
+         private string Escape(string? value)
+         {
+             if (string.IsNullOrWhiteSpace(value))
+diff --git a/Backend/MedicalAppointment.Infrastructure/Repositories/AvailabilitySlotRepository.cs b/Backend/MedicalAppointment.Infrastructure/Repositories/AvailabilitySlotRepository.cs
+index 57ca962..754599f 100644
+--- a/Backend/MedicalAppointment.Infrastructure/Repositories/AvailabilitySlotRepository.cs
++++ b/Backend/MedicalAppointment.Infrastructure/Repositories/AvailabilitySlotRepository.cs
+@@ -20,6 +20,19 @@ namespace MedicalAppointment.Infrastructure.Repositories
+             _context = context;
+         }
+ 
++        public async Task<List<AvailablilitySlot>> GetFreeSlotsStartingInRangeAsync(DateTime start, DateTime? endExclusive)
++        {
++            var query = _context.AvailabilitySlots.AsNoTracking()
++                .Where(slot => !slot.IsBooked && slot.StartTime >= start);
++
++            if (endExclusive is DateTime end)
++            {
++                query = query.Where(slot => slot.StartTime < end);
++            }
++
++            return await query.ToListAsync();
++        }
++
+         public async Task<List<AvailablilitySlot>> GetByDoctorAndDateAsync(Guid? doctorId, DateTime ? date)
+         {
+             var query = _context.AvailabilitySlots.AsQueryable();
+diff --git a/Backend/MedicalAppointment.slnx b/Backend/MedicalAppointment.slnx
+index 3ede7aa..be4468a 100644
+--- a/Backend/MedicalAppointment.slnx
++++ b/Backend/MedicalAppointment.slnx
+@@ -3,4 +3,5 @@
+   <Project Path="MedicalAppointment.Application/MedicalAppointment.Application.csproj" />
+   <Project Path="MedicalAppointment.Domain/MedicalAppointment.Domain.csproj" />
+   <Project Path="MedicalAppointment.Infrastructure/MedicalAppointment.Infrastructure.csproj" />
++  <Project Path="MedicalAppointment.Tests/MedicalAppointment.Tests.csproj" />
+ </Solution>

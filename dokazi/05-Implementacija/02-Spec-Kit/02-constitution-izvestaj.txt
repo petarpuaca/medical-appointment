@@ -1,0 +1,21 @@
+PROJEKTNI PRINCIPI — MEDICAL APPOINTMENT APP
+Datum: 2026-12-26
+Grana: thesis-speckit
+Verzija: 1.0.0, prvo usvajanje principa.
+
+Spec Kit resolver je učitao aktivni šablon. U .specify/memory/constitution.md
+zapisano je šest zadatih principa i pravila za njihovu izmenu i pregled.
+Konfiguracija hookova .specify/extensions.yml nije postojala.
+Provereni su broj principa, format dokumenta, odsustvo nepopunjenih polja
+i podudaranje SHA-256 kopije i izvora. Git diff --check je prošao.
+Git status prikazuje .agents/ i .specify/ kao nepraćene direktorijume
+iz faze pripreme. Aplikacioni fajlovi nisu menjani.
+
+Build: nije pokrenut. Nema zabeleženog uspešnog builda.
+Testovi: nisu pokrenuti. Nema rezultata testova.
+Neizvršene provere: build i automatizovani testovi aplikacije,
+jer su predmet ovog koraka bili projektni principi.
+
+Specifikacija, plan, zadaci i implementacija nisu pokretani.
+Commit i push nisu rađeni.
+SHA-256 kopije: 9E13606C55BA77BFAEF7552892F4BBFDDE92B2B272A95C1C10B39095CD06A32B

@@ -1,0 +1,50 @@
+SPECKIT-ANALYZE — PONOVNA PROVERA POSLE KOREKCIJA
+Datum: 2026-12-26
+Grana: thesis-speckit
+Funkcionalnost: specs/001-export-available-slots
+Referenca: prethodni 06-analyze-izvestaj.txt i zajednički plan CSV-CONTROL-V1
+Izvor ručnih provera:
+<DOKAZI>\05-Implementacija\00-Zajednicka-priprema\02-plan-provere-csv.txt
+
+Preduslovi
+PowerShell 7 check-prerequisites.ps1 -Json -RequireSpec -RequireTasks
+-IncludeTasks završio se kodom 0. Potvrđeni su direktorijum funkcionalnosti
+i dokumenti research.md, data-model.md, contracts/, quickstart.md i tasks.md.
+Konfiguracija extension hookova nije postojala pre ni posle pregleda.
+
+Ishod prethodnih nalaza
+| ID | Ranija ozbiljnost | Lokacija | Ishod ponovnog pregleda |
+| --- | --- | --- | --- |
+| I1 | Visoka | plan.md, Technical Context i Plan provera; quickstart.md, Kasnija ručna provera; tasks.md, T014 | Zatvoren. Svuda je određen MedicalAppointment_Master_Baseline sa postojećim skupom, bez pripreme baze, migracija ili novog generisanja. |
+| U1 | Visoka | quickstart.md, Preduslovi i evidencija kontrolnog skupa; plan.md, Plan provera; tasks.md, T014 | Zatvoren. Proveravaju se efektivna konekcija i uslovi seedera, a kontrolni podaci evidentiraju pre starta i posle zahteva. Zahtev za upis ili neizvesnost zaustavljaju proveru. Nema novih SQL naloga ili promene prava. |
+| U2 | Srednja | tasks.md, Zavisnosti i redosled; T013 | Zatvoren. T006 i T007 se izvršavaju pre uključivanja koda koji može sprečiti kompilaciju. T013 ponavlja sve testove. Pisanje testova u odvojenim fajlovima i dalje može teći paralelno. |
+| U3 | Srednja | quickstart.md, HTTP i SQL provere P1–P12 | Zatvoren. P1–P5 koriste iste datume i očekivane skupove ili grešku kao zajednički plan. P6–P8 zadržavaju iste izostavljene parametre. P9–P12 zadržavaju proveru CSV ugovora, ponovljivost i stanje baze, postojeći JSON rezultat i postojeći CSV pre i posle izmene. |
+
+Pokrivenost zahteva
+FR-001 — T003, T010, T011, T014
+FR-002 — T004, T008, T014
+FR-003 — T004, T008, T010, T014
+FR-004 — T003, T005, T009, T011, T014
+FR-005 — T003, T011, T014
+FR-006 — T004, T005, T008, T009, T010, T014
+FR-007 — T006, T007, T014
+FR-008 — T001, T002, T003, T004, T005, T006, T007, T013
+
+Zahtevi, ugovor i projektni principi
+Svih osam zahteva ima zadatke i provere. UTC, poluotvorena granica prema
+StartTime i tri CSV kolone su usklađeni. Ograničenja iz data-model.md imaju
+postojeće reference u T008–T011. Nema novih odstupanja u ugovoru ili
+zavisnostima. Postojeće rute imaju automatizovane regresije i ručne provere
+P11 i P12. InMemory testovi ostaju izolovani, a P1–P12 su kasnije ručne
+provere kroz stvarni HTTP i SQL Server. Evidencija ishoda je odvojena.
+
+Metrike i status
+8 zahteva, 15 zadataka, pokrivenost 8/8. Sva četiri ranija nalaza su zatvorena.
+Nema novih dokumentacionih nalaza, duplikata ni neusaglašenih ograničenja.
+Bezbednost starta i stvarni rezultati P1–P12 ostaju preduslovi i dokazi
+kasnije ručne provere. Njihovo izvršavanje nije deo ovog pregleda.
+
+Izvršena je samo dokumentaciona korekcija i čitajuća analiza.
+Specifikacija i constitution.md zadržali su prethodne SHA-256 vrednosti.
+Build, testovi, pristup bazi i implementacija nisu pokrenuti.
+Commit i push nisu rađeni.

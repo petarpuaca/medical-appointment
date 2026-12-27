@@ -1,0 +1,1 @@
+Model je razlikovao rezultat prikazan u simuliranom Sprint Review-u, povratnu informaciju korisnika i donetu odluku. Predlog za filtriranje po lekaru ispravno je zadržao kao otvoreno pitanje za kasnije razmatranje. Opisana provera CSV izvoza potiče iz pripremljenih beležaka za ogled; ovaj odgovor ne predstavlja dokaz da je test izvršen na aplikaciji.

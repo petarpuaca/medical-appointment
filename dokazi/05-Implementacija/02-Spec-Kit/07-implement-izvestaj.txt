@@ -1,0 +1,80 @@
+IMPLEMENTACIJA — CSV IZVOZ SLOBODNIH TERMINA
+Početak koraka: 2026-12-27T14:20:42+01:00
+Završetak koraka: 2026-12-27T14:25:49.0327004+01:00
+Radni folder: <SPECKIT_REPO>
+Grana: thesis-speckit
+Početni i završni HEAD: 991fac0499e5c98ab4897b8e017484a8c47f2c1b
+Početna provera: samo očekivane lokalne Spec Kit datoteke.
+Spec Kit preduslovi i kontrolna lista: 16/16, bez otvorenih stavki.
+Konfiguracija hookova nije postojala na početku ili kraju.
+
+IZVRŠENI ZADACI
+T001–T002: zaseban xUnit projekat i EF Core InMemory fixture-i po slučaju.
+T003–T005: validacija datuma, izbor UTC perioda i CSV bajtovi; bez upisa.
+T006–T007: regresije postojećeg JSON pregleda i izvoza zakazanih pregleda
+izvršene na početnom aplikacionom kodu i ponovo na konačnom kodu.
+T008–T011: čitajući upit, dodatak CsvExporter-u, servis i GET akcija.
+T012–T013: završen build i izvršen ceo izolovani paket testova.
+T015: ishodi, ograničenja i artefakti evidentirani u ovom izveštaju.
+U tasks.md je označeno 14 završenih zadataka. T014 je otvoren.
+
+BUILD
+.NET SDK 11.0.101, cilj net8.0. Komanda:
+dotnet build 'Backend/MedicalAppointment.slnx'
+Izlaz 0, 22 upozorenja, 0 grešaka. Ponovljeno sa --verbosity quiet
+posle vraćanja izvornog kodiranja fajlova, isti ishod. Upozorenja
+uključuju postojeća C# upozorenja i NU1900 o nedostupnim NuGet
+podacima za proveru ranjivosti. Provera ranjivosti nije potvrđena.
+
+TESTOVI — REDOSLED I ISHODI
+1. dotnet test 'Backend/MedicalAppointment.Tests/MedicalAppointment.Tests.csproj' --verbosity quiet
+   Sandbox je blokirao NuGet (NU1301). Testovi nisu izvršeni u pokušaju.
+2. Ista komanda izvan sandboxa. Paket je izgrađen. 1 prošao, 1 pao.
+   JSON fixture nije imao ispravnu vezu termina s lekarom jer je koristio
+   ključ pre EF generisanja. CSV regresija je prošla.
+3. dotnet test 'Backend/MedicalAppointment.Tests/MedicalAppointment.Tests.csproj' --no-build --no-restore --logger 'console;verbosity=normal'
+   Dijagnostički pokušaj u sandboxu prekinut je jer VSTest nije uspostavio
+   vezu sa testhost-om. Izvan sandboxa potvrđen je isti rezultat 1/2.
+4. Fixture je ispravljen povezivanjem preko navigacije Doctor, bez promene
+   aplikacionog koda. dotnet test na istom projektu sa --no-restore i
+   --logger 'console;verbosity=normal' izvan sandboxa: 2/2 prošlo pre
+   uključivanja novih testova.
+5. Posle uključivanja novih testova i pre aplikacionih izmena, dotnet test
+   na istom projektu sa --no-restore --verbosity quiet: očekivani CS1061
+   za još nepostojeću novu akciju. Testovi u ovom pokušaju nisu izvršeni.
+6. Posle implementacije i uspešnog builda, dotnet test na istom projektu sa
+   --no-build --no-restore i --logger 'console;verbosity=normal' izvan
+   sandboxa: 21 prošao, 0 neuspešnih, 0 preskočenih. Ponovljeno nakon
+   očuvanja kodiranja sa --no-build --no-restore: isti rezultat.
+
+NEIZVRŠENE PROVERE
+T014 i P1–P12 nisu izvršeni po dogovoru. Aplikacija nije pokrenuta i
+MedicalAppointment_Master_Baseline nije korišćena. Stvarni HTTP pipeline
+i SQL Server prevod/izvršavanje upita ostaju za kasniju ručnu proveru.
+Nema izmena šeme, seedera, podataka, aplikacionih paketa, UI-ja ili
+autentikacije. Nema converge, commita ni pusha.
+
+IZMENJENI PRAĆENI FAJLOVI
+Backend/MedicalAppointment.Api/Controllers/DoctorController.cs
+Backend/MedicalAppointment.Application/ExportCSV/ICsvExporter.cs
+Backend/MedicalAppointment.Application/IServices/IDoctorService.cs
+Backend/MedicalAppointment.Application/Services/DoctorService.cs
+Backend/MedicalAppointment.Domain/IRepositories/IAvailabilitySlotRepository.cs
+Backend/MedicalAppointment.Infrastructure/ExportCSV/CsvExporter.cs
+Backend/MedicalAppointment.Infrastructure/Repositories/AvailabilitySlotRepository.cs
+Backend/MedicalAppointment.slnx
+
+NOVI TESTNI FAJLOVI
+Backend/MedicalAppointment.Tests/AppointmentCsvRegressionTests.cs
+Backend/MedicalAppointment.Tests/AvailableSlotsCsvTests.cs
+Backend/MedicalAppointment.Tests/AvailableSlotsExportActionTests.cs
+Backend/MedicalAppointment.Tests/AvailableSlotsJsonRegressionTests.cs
+Backend/MedicalAppointment.Tests/AvailableSlotsSelectionTests.cs
+Backend/MedicalAppointment.Tests/Fixtures/IsolatedDbFixture.cs
+Backend/MedicalAppointment.Tests/MedicalAppointment.Tests.csproj
+
+EVIDENCIJA
+08-prvi-diff.patch je git diff --binary HEAD za praćene izmene.
+09-git-status.txt sadrži status sa svim nepraćenim fajlovima.
+10-tasks-posle-implementacije.md sadrži stanje liste zadataka.
+Novih sedam fajlova je kopirano u 07-novi-fajlovi uz relativne putanje.

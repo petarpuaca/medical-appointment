@@ -1,0 +1,1 @@
+Sažetak je verno preneo napredak, prepreku i dogovoreni sledeći korak iz simuliranih beležaka. Model je razlikovao delimičnu proveru API-ja od provere izvoza na kontrolnom skupu, koja još nije započeta. Nije dodao rok niti imenovao odgovornu osobu. Nalaz se odnosi na tačnost sažetka; ne potvrđuje da je funkcionalnost implementirana ili testirana van simulacije.

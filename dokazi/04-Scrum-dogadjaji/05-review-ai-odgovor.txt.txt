@@ -1,0 +1,6 @@
+
+Prikazano i provereno. Prikazan je CSV izvoz slobodnih termina za izabrani period. Provera na kontrolnom skupu pokazala je da CSV sadrži slobodan termin i izostavlja zauzeti termin iz istog perioda.
+
+Povratna informacija recepcije. Predstavnik recepcije predložio je da se izvoz ubuduće može ograničiti na jednog lekara.
+
+Dogovor. Predlog će biti evidentiran za kasnije razmatranje. Odluka o razvoju ili uvrštavanju u sledeći sprint ostaje otvorena.

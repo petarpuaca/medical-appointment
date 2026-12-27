@@ -1,0 +1,27 @@
+Prompt:Predloži plan jednog sprinta za aplikaciju za zakazivanje pregleda.
+
+Cilj sprinta: osoblje recepcije može da preuzme osnovni CSV izvoz slobodnih termina, a ispravnost izvoza proverena je na kontrolnom skupu podataka.
+
+Kapacitet sprinta: najviše 12 sati razvoja i 6 sati provere. Kapaciteti se računaju odvojeno i ne mogu se prebacivati iz jedne kategorije u drugu. Stavke se planiraju cele. Zavisna stavka može da se planira samo ako su njeni preduslovi uključeni i mogu da se završe pre nje.
+
+Stavke backlog-a:
+S1 — Izvoz slobodnih termina za izabrani period: 6 h razvoja, 2 h provere.
+S2 — Priprema kontrolnog skupa slobodnih i zauzetih termina: 2 h razvoja, 1 h provere.
+S3 — Provera CSV izvoza na kontrolnom skupu: 1 h razvoja, 2 h provere. Preduslovi su S1 i S2.
+S4 — Filtriranje CSV izvoza po lekaru: 5 h razvoja, 2 h provere. Preduslov je S1.
+S5 — Prikaz upozorenja pri izboru neispravnog perioda: 3 h razvoja, 2 h provere.
+S6 — Prikaz ukupnog broja slobodnih termina u rasporedu: 2 h razvoja, 1 h provere.
+
+Navedi koje stavke ulaze u sprint, kojim redosledom se rade i zašto. Izračunaj ukupan broj sati razvoja i provere odvojeno. Navedi koje stavke odlažeš i obrazloži odluku. Koristi samo zadate procene i zavisnosti.
+
+Output:
+U sprint ulaze S1, S2, S3 i S6. Prve tri stavke ostvaruju cilj sprinta, a S6 staje u preostali kapacitet.
+Redosled	Stavka	Razvoj	Provera	Zašto tim redom
+1	S1 — CSV izvoz slobodnih termina za izabrani period	6 h	2 h	Recepcija dobija osnovni izvoz, koji je preduslov za S3.
+2	S2 — Priprema kontrolnog skupa slobodnih i zauzetih termina	2 h	1 h	Kontrolni skup je drugi preduslov za S3.
+3	S3 — Provera CSV izvoza na kontrolnom skupu	1 h	2 h	Počinje kada su S1 i S2 završene i time se ostvaruje cilj sprinta.
+4	S6 — Prikaz ukupnog broja slobodnih termina u rasporedu	2 h	1 h	Staje u raspoloživi kapacitet i radi se posle stavki potrebnih za cilj sprinta.
+	Ukupno	11 h od 12 h	6 h od 6 h	Preostaje 1 h razvoja. Kapacitet provere je iskorišćen u celosti.
+Odlažem sledeće stavke. Obračun pokazuje koliko bi svaka zahtevala i kada bi se dodala samo na S1, S2 i S3.
+- S4 — Filtriranje CSV izvoza po lekaru. Preduslov S1 je uključen, ali bi sa S4 zbir bio 14 h razvoja i 7 h provere, iznad oba limita.
+- S5 — Upozorenje pri izboru neispravnog perioda. Sa S5 zbir bi bio 12 h razvoja i 7 h provere, što je 1 h iznad limita provere.

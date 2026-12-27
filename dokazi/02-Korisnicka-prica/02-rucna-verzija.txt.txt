@@ -1,0 +1,17 @@
+Naslov: Izvoz slobodnih termina za izabrani period
+
+Korisnička priča:
+Kao zaposleni na recepciji, želim da preuzmem spisak slobodnih termina
+za izabrani period u CSV formatu, kako bih mogao da pregledam raspored
+izvan aplikacije.
+
+Kriterijumi prihvatanja:
+1. Kada unesem početni i krajnji datum, mogu da preuzmem CSV datoteku.
+   Ako su datumi isti, izvoz obuhvata samo taj dan.
+2. U datoteci se nalaze samo slobodni termini od početka prvog do kraja
+   poslednjeg izabranog dana. Zauzeti termini se ne izvoze.
+3. Svaki termin je u posebnom redu sa identifikatorom lekara i vremenom
+   početka i završetka. Datoteka ne sadrži podatke o pacijentima.
+4. Ako nema slobodnih termina, CSV sadrži samo zaglavlje.
+5. Ako neki datum nedostaje ili je krajnji datum pre početnog,
+   API vraća status 400 i ne preuzima se datoteka.

@@ -1,0 +1,1 @@
+Model je pravilno izdvojio šta je pomoglo timu, šta je usporilo proveru i koje je unapređenje dogovoreno. Automatizaciju je zadržao kao otvoren predlog. Formulacija o odlaganju provere može da sugeriše da je kontrolni skup već dopunjen, iako završetak dopune nije potvrđen u beleškama.

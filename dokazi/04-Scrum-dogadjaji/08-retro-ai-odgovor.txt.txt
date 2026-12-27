@@ -1,0 +1,7 @@
+Šta je pomoglo timu. Konkretni kriterijumi prihvatanja olakšali su pripremu testova za CSV izvoz.
+
+Šta je usporilo rad. Provera je odložena dok kontrolni skup nije dopunjen zauzetim terminom.
+
+Dogovoreno unapređenje. Od sledećeg sprinta tim će pripremati kontrolne podatke i očekivani rezultat pre početka implementacije funkcionalnosti koja se proverava.
+
+Predlog za kasnije. Automatizacija pripreme kontrolnih podataka ostaje otvorena za razmatranje.

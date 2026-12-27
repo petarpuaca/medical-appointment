@@ -1,0 +1,24 @@
+Na osnovu zahteva ispod predloži jednu korisničku priču i nekoliko proverljivih kriterijuma prihvatanja. Posebno navedi pitanja koja bi postavio osobi koja je tražila funkcionalnost. Ako nešto važno nije definisano, označi to kao otvoreno pitanje ili pretpostavku.  
+
+Zahtev: Osoblju recepcije potreban je izvoz slobodnih termina za izabrani period, kako bi raspored mogli da pregledaju izvan aplikacije.
+
+chatgpt sol 6.2 medium
+
+
+Korisnička priča
+Kao član osoblja recepcije, želim da izvezem slobodne termine za izabrani period, kako bih mogao da pregledam raspored i kada ne koristim aplikaciju.
+Kriterijumi prihvatanja
+1. Izbor perioda. Kada član recepcije izabere početni i krajnji datum i pokrene izvoz, aplikacija omogućava preuzimanje datoteke. Izbor istog datuma u oba polja omogućava izvoz za jedan dan.
+2. Sadržaj izvoza. Datoteka sadrži sve termine koji su slobodni u trenutku izvoza i čiji početak pada u izabrani period, uključujući oba granična datuma. Rezervisani termini i termini izvan perioda izostavljaju se.
+3. Pregled izvan aplikacije. Preuzeta datoteka može da se otvori u Excelu bez pristupa aplikaciji. Svaki termin je prikazan u zasebnom redu, sa datumom, vremenom početka i završetka i imenom lekara.
+4. Neispravan period. Ako nedostaje jedan datum ili je krajnji datum pre početnog, aplikacija prikazuje poruku koja objašnjava šta treba ispraviti i ne generiše datoteku.
+5. Period bez slobodnih termina. Ako u izabranom periodu nema slobodnih termina, aplikacija prikazuje poruku „Nema slobodnih termina u izabranom periodu” i ne generiše datoteku.
+Pretpostavke
+- Period se bira po celim danima, a pripadnost terminu određuje se prema vremenu njegovog početka.
+- Predloženi minimum podataka je datum, vreme početka i završetka i ime lekara. Za period bez rezultata predviđena je poruka u aplikaciji.
+Pitanja za osobu koja je tražila funkcionalnost
+- U kom programu recepcija planira da pregleda raspored i koji format joj odgovara — Excel (.xlsx), CSV ili PDF?
+- Da li izvoz treba da obuhvati sve lekare i lokacije kojima recepcija ima pristup ili samo one izabrane u filterima rasporeda?
+- Da li su, pored datuma, vremena i imena lekara, potrebni i lokacija, ordinacija ili vrsta pregleda?
+- Da li blokirani termini i privremeno zadržani termini treba da se izostave iz izvoza?
+- Da li je za period bez slobodnih termina dovoljna poruka u aplikaciji ili recepciji treba i datoteka koja beleži da nema rezultata?

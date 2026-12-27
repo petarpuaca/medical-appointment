@@ -1,0 +1,58 @@
+SPEC KIT CONVERGE — CSV IZVOZ SLOBODNIH TERMINA
+Funkcionalnost: specs/001-export-available-slots
+Ishod: converged. Nije pronađen preostali posao u odobrenom obimu.
+
+Obim i preduslovi
+Spec Kit check-prerequisites.ps1 -Json -RequireSpec -RequireTasks
+-IncludeTasks prošao je i potvrdio direktorijum funkcionalnosti.
+Pregledani su spec.md, korigovani plan.md i quickstart.md, tasks.md,
+constitution.md, HTTP ugovor, postojeći kod i testovi u obimu plana.
+Konfiguracija extension hookova nije postojala pre ni posle pregleda.
+
+Provera zahteva i odluka plana
+- FR-001 i FR-005: DoctorController vezuje oba query parametra u novoj
+  GET akciji. Stroga invariantna validacija datuma i provera redosleda
+  prethode pozivu servisa. Pogrešan unos vraća 400 bez datoteke.
+- FR-002 i FR-003: DoctorService izračunava UTC ponoći i obrađuje maksimalni
+  datum. AvailabilitySlotRepository bira sve lekare, slobodne termine i
+  poluotvoren period prema StartTime, bez filtera po trenutnom vremenu.
+  Izolovani testovi obuhvataju više lekara, prošlost, granice i preklapanje.
+- FR-004 i FR-006: CsvExporter daje UTF-8, tri propisane kolone i invariantni
+  zapis vremena. Prazan rezultat sadrži zaglavlje. Put izvoza samo čita
+  termine, bez učitavanja pacijenata ili poziva na upis. Testovi proveravaju
+  CSV bajtove, pokušaje upisa i stanje iz svežeg konteksta.
+- FR-007: postojeći JSON pregled i CSV izvoz zakazanih pregleda imaju
+  zasebne akcije i regresione testove. Korisnik je potvrdio P11 i P12.
+- FR-008: poseban xUnit projekat koristi jedinstvene EF Core InMemory
+  baze. Sedam testnih fajlova podudara se sa kopijama iz 07-novi-fajlovi
+  prema SHA-256. Izolovane provere pokrivaju i obe postojeće funkcionalnosti.
+
+Provera principa i merila
+Provereno je osam funkcionalnih zahteva, šest scenarija prihvatanja,
+četiri merljiva ishoda, 15 zadataka i šest projektnih principa.
+Proverene odluke plana obuhvataju validaciju u API sloju, UTC granice
+u servisu, čitajući repozitorijum, ponovnu upotrebu CSV exportera i
+postojećih registracija te izolovane testove i zasebnu HTTP/SQL proveru.
+Zadržani su postojeći slojevi i API ugovori. Nije utvrđeno odstupanje
+u obimu, šemi, seederu, podacima ili verzijama aplikacionih paketa.
+
+Dokazi provera
+- Agent, faza implementacije: 07-implement-izvestaj.txt beleži obe početne
+  regresije pre izmene aplikacionog koda, završni build sa izlazom 0,
+  22 upozorenja i 0 grešaka i 21/21 završnih izolovanih testova.
+  Početni neuspešni pokušaji i ograničenje NuGet provere ranjivosti
+  evidentirani su u tom izveštaju. Converge nije ponavljao build ili testove.
+- Korisnik, ručna provera: 11-rucne-provere.txt beleži potvrđene ishode P1–P12
+  na MedicalAppointment_Master_Baseline, uključujući potvrdu da je završna
+  SQL provera pokazala nepromenjeno stanje šest termina i jednog zakazivanja.
+  P6–P8 imaju samo potvrdu korisnika. Za ponavljanje P1 i poređenja pre i
+  posle kod P10/P12 evidencija se u odgovarajućem delu oslanja na korisnika,
+  uz priloge navedene u izveštaju. Agent nije izvršavao HTTP ili SQL zahteve.
+
+Nalazi i dalji koraci
+missing: 0, partial: 0, contradicts: 0, unrequested: 0.
+Kritični: 0, visoki: 0, srednji: 0, niski: 0.
+Nema novih zadataka. tasks.md je bajt za bajt isti kao na početku pregleda
+i kao kopija 11-tasks-posle-rucnih-provera.md. Nije potrebna nova
+implementaciona faza za pregledani obim. Kod, specifikacija i baza nisu
+menjani. Commit i push nisu rađeni.

@@ -1,0 +1,18 @@
+Predlog je da u sprint uđu S1, S2 i S3. Time se ispunjava cilj sprinta:
+recepcija dobija osnovni CSV izvoz, a njegova ispravnost se proverava
+na kontrolnom skupu sa slobodnim i zauzetim terminima.
+
+S1 — Izvoz slobodnih termina: 6 h razvoja i 2 h provere.
+S2 — Priprema kontrolnog skupa: 2 h razvoja i 1 h provere.
+S3 — Provera izvoza na kontrolnom skupu: 1 h razvoja i 2 h provere.
+
+Ukupno: 9 od 12 h razvoja i 5 od 6 h provere.
+Preostali kapacitet: 3 h razvoja i 1 h provere.
+
+S1 i S2 mogu da počnu nezavisno. S3 počinje tek kada se obe završe.
+
+S4 se odlaže jer dodatno filtriranje nije potrebno za osnovni izvoz,
+a sa njim bi plan premašio oba kapaciteta. S5 se odlaže jer traži
+2 h provere, a preostaje samo 1 h. S6 može da stane u raspoloživi
+kapacitet, ali ne doprinosi neposredno cilju ovog sprinta. Predlog je
+da se to vreme ostavi za eventualne ispravke nakon provere izvoza.

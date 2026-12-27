@@ -1,0 +1,6 @@
+
+Napredak ka cilju sprinta. Pripremljena je prva verzija API-ja za CSV izvoz (S1) i proveren je jedan ispravan unos datuma. U kontrolni skup (S2) uneti su slobodni termini. Izostavljanje zauzetih termina iz CSV-a još nije provereno, a provera na kontrolnom skupu (S3) nije započeta.
+
+Prepreka. U kontrolnom skupu nema zauzetog termina unutar izabranog perioda, pa se ne može proveriti da li ga CSV izvoz izostavlja.
+
+Dogovoreni sledeći korak. Dodati jedan zauzeti termin unutar izabranog perioda, pa pokrenuti proveru S3.

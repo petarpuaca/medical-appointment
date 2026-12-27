@@ -1,0 +1,74 @@
+RUČNE PROVERE — CSV-CONTROL-V1
+Izvor očekivanja: 02-plan-provere-csv.txt iz zajedničke pripreme.
+Izvor ishoda: ručno izvršavanje i potvrda korisnika za P1–P12 nad bazom
+MedicalAppointment_Master_Baseline. Agent je pregledao dostupne priloge
+i evidentirao prijavu. Agent nije izvršavao HTTP ili SQL provere.
+Vreme izvršavanja nije prijavljeno.
+
+P1
+Očekivano: 2027-06-15 do 2027-06-16, HTTP 200, tačno T2, T3 i T5 (3 reda).
+Potvrda korisnika: HTTP 200, T2, T3 i T5.
+Prilog: P1-available-slots.csv. Sadržaj odgovara očekivanom skupu.
+
+P2
+Očekivano: 2027-06-15 do 2027-06-15, HTTP 200, tačno T2 i T3 (2 reda).
+Potvrda korisnika: HTTP 200, T2 i T3.
+Prilog: P2 (2).csv. Sadržaj odgovara očekivanom skupu.
+
+P3
+Očekivano: 2027-06-16 do 2027-06-16, HTTP 200, tačno T5 (1 red).
+Potvrda korisnika: HTTP 200, T5.
+Prilog: P3 (2).csv. Sadržaj odgovara očekivanom skupu.
+
+P4
+Očekivano: 2027-06-18 do 2027-06-18, HTTP 200, samo zaglavlje (0 redova).
+Potvrda korisnika: HTTP 200, samo zaglavlje.
+Prilog: P4 (2).csv. Fajl sadrži samo zaglavlje.
+
+P5
+Očekivano: 2027-06-16 do 2027-06-15, HTTP 400, bez CSV-a.
+Potvrda korisnika: HTTP 400, bez CSV-a.
+Prilog: P5-neispravan-period.png.
+
+P6
+Očekivano: bez početnog datuma, endDate=2027-06-16, HTTP 400, bez CSV-a.
+Potvrda korisnika: HTTP 400, bez CSV-a.
+Zaseban prilog nije pronađen. Postoji samo potvrda korisnika.
+
+P7
+Očekivano: startDate=2027-06-15, bez krajnjeg datuma, HTTP 400, bez CSV-a.
+Potvrda korisnika: HTTP 400, bez CSV-a.
+Zaseban prilog nije pronađen. Postoji samo potvrda korisnika.
+
+P8
+Očekivano: oba datuma izostavljena, HTTP 400, bez CSV-a.
+Potvrda korisnika: HTTP 400, bez CSV-a.
+Zaseban prilog nije pronađen. Postoji samo potvrda korisnika.
+
+P9
+Očekivano: P1 vraća UTF-8 CSV sa zarezom, kolonama DoctorId,StartTime,EndTime
+i vremenima yyyy-MM-ddTHH:mm:ss po UTC konvenciji, bez podataka o pacijentu.
+Potvrda korisnika: ugovoreni format i kolone, bez podataka o pacijentu.
+Prilog: P1-available-slots.csv.
+
+P10
+Očekivano: ponovljeni P1 vraća isti skup, a kontrolni redovi u bazi ostaju isti.
+Potvrda korisnika: ponovljeni P1 vratio je isti skup. Završna SQL provera
+potvrdila je da šest kontrolnih termina i jedno zakazivanje nisu promenjeni.
+Prilog za završno stanje: 12-podaci-posle-provera.png.
+available-slots.csv je bajtovski identičan fajlu P1-available-slots.csv,
+ali naziv ne potvrđuje da je nastao ponavljanjem zahteva. Izvršenje ponovljenog
+zahteva i poređenje SQL stanja pre i posle evidentirani su po potvrdi korisnika.
+
+P11
+Očekivano: JSON pregled kontrolnog lekara za 2027-06-15 vraća T2, T3 i T4,
+sa IsBooked=true na T4.
+Potvrda korisnika: T2, T3 i T4, sa IsBooked=true na T4.
+Prilozi: P11-odgovor.json.json i P11-swagger.png. JSON sadržaj odgovara
+očekivanim redovima i statusu zauzetosti.
+
+P12
+Očekivano: postojeći izvoz zakazanih pregleda vraća HTTP 200 i CSV pre i posle izmene.
+Potvrda korisnika: HTTP 200 i CSV pre i posle izmene.
+Prilog: P12-appointments.csv. Nisu pronađeni odvojeni prilozi za stanje pre
+i posle izmene. Poređenje oba izvršavanja zasniva se na potvrdi korisnika.
