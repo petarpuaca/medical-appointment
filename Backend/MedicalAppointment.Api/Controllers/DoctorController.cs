@@ -1,4 +1,5 @@
-﻿using MedicalAppointment.Application.DTOs.Doctor;
+﻿using System.Globalization;
+using MedicalAppointment.Application.DTOs.Doctor;
 using MedicalAppointment.Application.DTOs.Patient;
 using MedicalAppointment.Application.IServices;
 using MedicalAppointment.Application.Services;
@@ -103,6 +104,23 @@ namespace MedicalAppointment.Api.Controllers
 
 
         
+        [HttpGet("available-slots/export")]
+        public async Task<IActionResult> ExportAvailableSlotsCsv(
+            [FromQuery] string? startDate, [FromQuery] string? endDate)
+        {
+            if (!DateOnly.TryParseExact(startDate, "yyyy-MM-dd", CultureInfo.InvariantCulture,
+                    DateTimeStyles.None, out var start) ||
+                !DateOnly.TryParseExact(endDate, "yyyy-MM-dd", CultureInfo.InvariantCulture,
+                    DateTimeStyles.None, out var end) ||
+                end < start)
+            {
+                return BadRequest("Provide valid startDate and endDate in yyyy-MM-dd format, with endDate on or after startDate.");
+            }
+
+            var csvBytes = await _service.ExportAvailableSlotsCsvAsync(start, end);
+            return File(csvBytes, "text/csv", "available-slots.csv");
+        }
+
         [HttpGet("available-slots")]
         public async Task<IActionResult> GetAvailableSlots(
     [FromQuery] Guid? doctorId,

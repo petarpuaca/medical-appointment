@@ -20,6 +20,19 @@ namespace MedicalAppointment.Infrastructure.Repositories
             _context = context;
         }
 
+        public async Task<List<AvailablilitySlot>> GetFreeSlotsStartingInRangeAsync(DateTime start, DateTime? endExclusive)
+        {
+            var query = _context.AvailabilitySlots.AsNoTracking()
+                .Where(slot => !slot.IsBooked && slot.StartTime >= start);
+
+            if (endExclusive is DateTime end)
+            {
+                query = query.Where(slot => slot.StartTime < end);
+            }
+
+            return await query.ToListAsync();
+        }
+
         public async Task<List<AvailablilitySlot>> GetByDoctorAndDateAsync(Guid? doctorId, DateTime ? date)
         {
             var query = _context.AvailabilitySlots.AsQueryable();

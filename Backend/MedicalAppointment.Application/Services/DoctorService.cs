@@ -183,6 +183,23 @@ namespace MedicalAppointment.Application.Services
 
             return doctor;
         }
+        public async Task<byte[]> ExportAvailableSlotsCsvAsync(DateOnly startDate, DateOnly endDate)
+        {
+            var start = startDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
+            // No datetime2 value reaches midnight after the maximum date.
+            DateTime? endExclusive = endDate == DateOnly.MaxValue
+                ? null
+                : endDate.AddDays(1).ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
+
+            var slots = await _availabilitySlotRepository.GetFreeSlotsStartingInRangeAsync(start, endExclusive);
+            return _csvExporter.ExportAvailableSlots(slots.Select(slot => new ReturnAvailabilitySlotDTO
+            {
+                DoctorId = slot.DoctorId,
+                StartTime = slot.StartTime,
+                EndTime = slot.EndTime
+            }));
+        }
+
         public async Task<List<ReturnAvailabilitySlotDTO>> GetAvailableSlotsByDoctorAndDate(
      Guid? doctorId,
      DateTime? date)

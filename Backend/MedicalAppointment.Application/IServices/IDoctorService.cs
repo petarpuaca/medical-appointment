@@ -21,6 +21,8 @@ namespace MedicalAppointment.Application.IServices
 
         Task<List<ReturnAvailabilitySlotDTO>> GetAvailableSlotsByDoctorAndDate(Guid? doctorId, DateTime? date);
 
+        Task<byte[]> ExportAvailableSlotsCsvAsync(DateOnly startDate, DateOnly endDate);
+
         Task<BulkInsertDoctorsResponse> BulkInsertAsync(List<CreateDoctorDTO> doctors);
 
     }

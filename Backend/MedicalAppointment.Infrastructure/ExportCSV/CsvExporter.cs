@@ -1,3 +1,4 @@
+using MedicalAppointment.Application.DTOs.AvailableSlot;
 using MedicalAppointment.Application.DTOs.Appointment;
 using MedicalAppointment.Application.DTOs.Doctor;
 using MedicalAppointment.Application.DTOs.Patient;
@@ -73,6 +74,20 @@ namespace MedicalAppointment.Infrastructure.ExportCSV
             }
 
             return Encoding.UTF8.GetBytes(sb.ToString());
+        }
+
+        public byte[] ExportAvailableSlots(IEnumerable<ReturnAvailabilitySlotDTO> slots)
+        {
+            var csv = new StringBuilder();
+            csv.AppendLine("DoctorId,StartTime,EndTime");
+
+            foreach (var slot in slots)
+            {
+                csv.AppendLine(FormattableString.Invariant(
+                    $"{slot.DoctorId},{slot.StartTime:yyyy-MM-ddTHH:mm:ss},{slot.EndTime:yyyy-MM-ddTHH:mm:ss}"));
+            }
+
+            return Encoding.UTF8.GetBytes(csv.ToString());
         }
 
         private string Escape(string? value)
